@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#74d4ff"/><stop offset="1" stop-color="#e9fbff"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#9be7a0"/><stop offset="1" stop-color="#35b978"/></linearGradient>
+ <linearGradient id="thobe" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dbe8f5"/></linearGradient>
+</defs>
+<rect width="1200" height="560" rx="36" fill="url(#sky)"/>
+<circle cx="150" cy="90" r="45" fill="#fff" opacity=".75"/><circle cx="195" cy="82" r="58" fill="#fff" opacity=".8"/><circle cx="245" cy="99" r="37" fill="#fff" opacity=".75"/>
+<path d="M0 400 Q230 290 470 410 T950 390 T1200 370 V560 H0Z" fill="url(#hill)"/>
+<path d="M0 470 Q250 390 480 480 T950 455 T1200 450 V560 H0Z" fill="#64cf85"/>
+<g fill="#278d65" opacity=".85"><path d="M70 340h12v100H70z M43 340q32-95 66 0z"/><path d="M1080 330h13v110h-13z M1044 330q42-105 84 0z"/></g>
+<g fill="#fff" opacity=".9"><circle cx="420" cy="100" r="4"/><circle cx="460" cy="130" r="3"/><circle cx="510" cy="78" r="4"/></g>
+<!-- balloons -->
+<g stroke="#fff" stroke-width="3"><path d="M850 170Q820 270 860 340" fill="none"/><path d="M925 135Q900 250 880 340" fill="none"/><path d="M1000 175Q950 260 900 340" fill="none"/><path d="M1070 130Q1000 260 920 340" fill="none"/></g>
+<g><ellipse cx="850" cy="105" rx="53" ry="69" fill="#29bd70"/><ellipse cx="925" cy="72" rx="52" ry="69" fill="#fff"/><ellipse cx="1000" cy="112" rx="54" ry="70" fill="#35c77b"/><ellipse cx="1070" cy="68" rx="51" ry="68" fill="#fff"/></g>
+<!-- boy body -->
+<path d="M700 500 Q710 350 760 300 Q825 270 890 305 Q945 365 950 520Z" fill="url(#thobe)" stroke="#c8d8e8" stroke-width="4"/>
+<path d="M785 310 L825 355 L865 310" fill="#fff" stroke="#d8e4ef" stroke-width="4"/>
+<!-- face -->
+<ellipse cx="825" cy="235" rx="104" ry="115" fill="#c98255"/>
+<path d="M720 218 Q710 100 825 100 Q935 100 930 220 Q900 165 860 155 Q800 180 720 218Z" fill="#fff"/>
+<path d="M718 185 Q820 95 935 180 L930 218 Q830 165 720 230Z" fill="#d83c48"/>
+<path d="M730 160 Q820 100 930 160 M730 180 Q820 125 930 180" stroke="#fff" stroke-width="12" fill="none"/>
+<path d="M755 205 Q825 145 900 205" stroke="#20212a" stroke-width="17" fill="none" stroke-linecap="round"/>
+<ellipse cx="788" cy="245" rx="13" ry="18" fill="#26222a"/><ellipse cx="865" cy="245" rx="13" ry="18" fill="#26222a"/>
+<circle cx="792" cy="239" r="5" fill="#fff"/><circle cx="869" cy="239" r="5" fill="#fff"/>
+<path d="M800 285 Q830 315 865 282" stroke="#713c35" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M760 355 Q700 380 670 330" stroke="#c98255" stroke-width="24" fill="none" stroke-linecap="round"/>
+<path d="M930 360 Q980 330 960 290" stroke="#c98255" stroke-width="24" fill="none" stroke-linecap="round"/>
+<text x="80" y="230" font-family="Arial,sans-serif" font-size="56" font-weight="700" fill="#176b58">Bright Steps</text>
+<text x="82" y="285" font-family="Arial,sans-serif" font-size="27" fill="#245d72">Our Literacy World</text>
+<text x="82" y="340" font-family="Arial,sans-serif" font-size="23" fill="#245d72">Learn • Play • Shine!</text>
+</svg>
