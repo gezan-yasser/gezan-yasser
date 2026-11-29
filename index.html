@@ -16,6 +16,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;b
 .hero p{margin:6px 0}
 .hero .emoji{font-size:60px;position:absolute;left:20px;bottom:10px;animation:bob 2s infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
+.language-switch{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}.language-switch button{border:0;border-radius:12px;padding:9px 14px;font-weight:bold;cursor:pointer;background:white;color:var(--ink);box-shadow:0 3px 9px #0001}.language-switch button.active{background:var(--purple);color:white}
 .top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .pill{background:white;border-radius:999px;padding:9px 14px;font-weight:bold;box-shadow:0 3px 9px #0001}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
@@ -44,72 +45,73 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;b
 </head>
 <body>
 <main class="wrap">
+<div class="language-switch" aria-label="Language selector"><button id="arabicBtn" class="active" onclick="setLanguage('ar')">العربية</button><button id="englishBtn" onclick="setLanguage('en')">English</button></div>
 
 <header class="hero">
 <div class="emoji">🚀</div>
-<div class="badge">تعلم • العب • اكتشف</div>
-<h1>منصة جيزان التعليمية</h1>
-<p>Yasser's English Adventure — Let's learn English!</p>
-<p>أهلًا يا ياسر! استعد لرحلة ممتعة في اللغة الإنجليزية 🌟</p>
+<div class="badge" data-ar="تعلم • العب • اكتشف" data-en="Learn • Play • Explore">تعلم • العب • اكتشف</div>
+<h1 data-ar="منصة جيزان التعليمية" data-en="Jizan Learning Platform">منصة جيزان التعليمية</h1>
+<p data-ar="Yasser's English Adventure — Let's learn English!" data-en="Yasser's English Adventure — Let's learn English!">Yasser's English Adventure — Let's learn English!</p>
+<p data-ar="أهلًا يا ياسر! استعد لرحلة ممتعة في اللغة الإنجليزية 🌟" data-en="Welcome, Yasser! Get ready for a fun English adventure 🌟">أهلًا يا ياسر! استعد لرحلة ممتعة في اللغة الإنجليزية 🌟</p>
 </header>
 
 <div class="top">
 <div class="pill">⭐ نقاطك: <span id="score">0</span></div>
 <div class="pill">🏅 المستوى: <span id="level">مبتدئ</span></div>
-<div class="pill">🎯 هدف اليوم: 5 نقاط</div>
+<div class="pill"><span data-ar="🎯 هدف اليوم: 5 نقاط" data-en="🎯 Daily Goal: 5 points">🎯 هدف اليوم: 5 نقاط</span></div>
 </div>
 
 <nav class="nav">
-<button class="active" data-tab="home">🏠 الرئيسية</button>
-<button data-tab="words">📚 الكلمات</button>
-<button data-tab="quiz">🎮 تحدي الكلمات</button>
-<button data-tab="story">📖 القصة</button>
-<button data-tab="parent">👨‍👩‍👦 متابعة ولي الأمر</button>
+<button class="active" data-tab="home"><span data-ar="🏠 الرئيسية" data-en="🏠 Home">🏠 الرئيسية</span></button>
+<button data-tab="words"><span data-ar="📚 الكلمات" data-en="📚 Words">📚 الكلمات</span></button>
+<button data-tab="quiz"><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge"><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge">🎮 تحدي الكلمات</span></span></button>
+<button data-tab="story"><span data-ar="📖 القصة" data-en="📖 Story">📖 القصة</span></button>
+<button data-tab="parent"><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Area"><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Progress">👨‍👩‍👦 متابعة ولي الأمر</span></span></button>
 </nav>
 
 <section id="home" class="panel">
-<h2>🌈 مرحبًا بك يا بطل!</h2>
-<p>تعلم كلمات جديدة، استمع إلى النطق، واجمع النقاط.</p>
+<h2><span data-ar="🌈 مرحبًا بك يا بطل!" data-en="🌈 Welcome, champ!">🌈 مرحبًا بك يا بطل!</span></h2>
+<p><span data-ar="تعلم كلمات جديدة، استمع إلى النطق، واجمع النقاط." data-en="Learn new words, listen to pronunciation, and earn points.">تعلم كلمات جديدة، استمع إلى النطق، واجمع النقاط.</span></p>
 
 <div class="grid">
 <div class="card">
 <div class="big">📚</div>
-<h3>تعلم الكلمات</h3>
-<p>كلمات إنجليزية مع ترجمة ونطق.</p>
-<button class="btn" onclick="showTab('words')">ابدأ</button>
+<h3><span data-ar="تعلم الكلمات" data-en="Learn Words">تعلم الكلمات</span></h3>
+<p><span data-ar="كلمات إنجليزية مع ترجمة ونطق." data-en="English words with translation and pronunciation.">كلمات إنجليزية مع ترجمة ونطق.</span></p>
+<button class="btn" onclick="showTab('words')"><span data-ar="ابدأ" data-en="Start">ابدأ</span></button>
 </div>
 
 <div class="card">
 <div class="big">🎯</div>
-<h3>التحدي</h3>
-<p>اختر الترجمة الصحيحة واجمع النقاط.</p>
-<button class="btn alt" onclick="showTab('quiz')">العب الآن</button>
+<h3><span data-ar="التحدي" data-en="Challenge">التحدي</span></h3>
+<p><span data-ar="اختر الترجمة الصحيحة واجمع النقاط." data-en="Choose the correct translation and earn points.">اختر الترجمة الصحيحة واجمع النقاط.</span></p>
+<button class="btn alt" onclick="showTab('quiz')"><span data-ar="العب الآن" data-en="Play Now">العب الآن</span></button>
 </div>
 
 <div class="card">
 <div class="big">📖</div>
-<h3>قصة قصيرة</h3>
-<p>اقرأ واستمع إلى قصة بسيطة.</p>
-<button class="btn good" onclick="showTab('story')">اقرأ القصة</button>
+<h3><span data-ar="قصة قصيرة" data-en="Short Story">قصة قصيرة</span></h3>
+<p><span data-ar="اقرأ واستمع إلى قصة بسيطة." data-en="Read and listen to a simple story.">اقرأ واستمع إلى قصة بسيطة.</span></p>
+<button class="btn good" onclick="showTab('story')"><span data-ar="اقرأ القصة" data-en="Read Story">اقرأ القصة</span></button>
 </div>
 </div>
 
 <div style="margin-top:18px">
-<h3>تقدمك</h3>
+<h3><span data-ar="تقدمك" data-en="Your Progress">تقدمك</span></h3>
 <div class="progress"><div id="bar"></div></div>
 <p id="progressText">0 من 5 نقاط لهدف اليوم</p>
 </div>
 </section>
 
 <section id="words" class="panel hidden">
-<h2>📚 الكلمات الجديدة</h2>
-<p>اضغط زر الصوت لتسمع الكلمة.</p>
+<h2><span data-ar="📚 الكلمات الجديدة" data-en="📚 New Words">📚 الكلمات الجديدة</span></h2>
+<p><span data-ar="اضغط زر الصوت لتسمع الكلمة." data-en="Press the sound button to hear the word.">اضغط زر الصوت لتسمع الكلمة.</span></p>
 <div class="grid" id="wordCards"></div>
 </section>
 
 <section id="quiz" class="panel hidden">
-<h2>🎮 تحدي الكلمات</h2>
-<p>اختر معنى الكلمة الإنجليزية.</p>
+<h2><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge"><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge">🎮 تحدي الكلمات</span></span></h2>
+<p><span data-ar="اختر معنى الكلمة الإنجليزية." data-en="Choose the meaning of the English word.">اختر معنى الكلمة الإنجليزية.</span></p>
 <div class="card">
 <div class="word" id="qword">Ready?</div>
 <div style="text-align:center">
@@ -117,12 +119,12 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;b
 </div>
 <div class="choices" id="choices"></div>
 <div class="feedback" id="feedback"></div>
-<button class="btn" id="next" onclick="nextQuestion()" style="display:none">السؤال التالي ➜</button>
+<button class="btn" id="next" onclick="nextQuestion()" style="display:none"><span data-ar="السؤال التالي ➜" data-en="Next Question ➜">السؤال التالي ➜</span></button>
 </div>
 </section>
 
 <section id="story" class="panel hidden">
-<h2>📖 قصة: Sam and His Cat</h2>
+<h2><span data-ar="📖 قصة: Sam and His Cat" data-en="📖 Story: Sam and His Cat">📖 قصة: Sam and His Cat</span></h2>
 <div class="big">👦🏻 🐱 🏡</div>
 <div class="story" id="storyText" dir="ltr" lang="en">
 Sam has a cat.<br>
@@ -131,28 +133,28 @@ Sam likes his cat.<br>
 They play every day!
 </div>
 <p>سام لديه قطة. القطة صغيرة. سام يحب قطته. إنهما يلعبان كل يوم!</p>
-<button class="btn alt" onclick="speak('Sam has a cat. The cat is small. Sam likes his cat. They play every day!')">🔊 استمع للقصة</button>
-<button class="btn good" onclick="addPoints(1);alert('أحسنت! حصلت على نقطة للقصة ⭐')">خلصت القراءة +1 ⭐</button>
+<button class="btn alt" onclick="speak('Sam has a cat. The cat is small. Sam likes his cat. They play every day!')"><span data-ar="🔊 استمع للقصة" data-en="🔊 Listen to the Story">🔊 استمع للقصة</span></button>
+<button class="btn good" onclick="addPoints(1);alert('أحسنت! حصلت على نقطة للقصة ⭐')"><span data-ar="خلصت القراءة +1 ⭐" data-en="Finished Reading +1 ⭐">خلصت القراءة +1 ⭐</span></button>
 </section>
 
 <section id="parent" class="panel hidden">
-<h2>👨‍👩‍👦 متابعة ولي الأمر</h2>
-<p>متابعة بسيطة للتقدم والمحفزات.</p>
+<h2><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Area"><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Progress">👨‍👩‍👦 متابعة ولي الأمر</span></span></h2>
+<p><span data-ar="متابعة بسيطة للتقدم والمحفزات." data-en="A simple view of progress and rewards.">متابعة بسيطة للتقدم والمحفزات.</span></p>
 <div class="grid">
 <div class="card">
-<h3>⭐ النقاط</h3>
+<h3><span data-ar="⭐ النقاط" data-en="⭐ Points">⭐ النقاط</span></h3>
 <div class="big" id="parentScore">0</div>
 </div>
 <div class="card">
-<h3>🎯 هدف اليوم</h3>
+<h3><span data-ar="🎯 هدف اليوم" data-en="🎯 Daily Goal">🎯 هدف اليوم</span></h3>
 <div class="big" id="goalStatus">0 / 5</div>
 </div>
 </div>
-<button class="btn warn" onclick="resetScore()">إعادة النقاط (ولي الأمر)</button>
-<p class="tiny">النقاط محفوظة على الجهاز والمتصفح الذي تستخدمه.</p>
+<button class="btn warn" onclick="resetScore()"><span data-ar="إعادة النقاط (ولي الأمر)" data-en="Reset Points (Parent)">إعادة النقاط (ولي الأمر)</span></button>
+<p class="tiny"><span data-ar="النقاط محفوظة على الجهاز والمتصفح الذي تستخدمه." data-en="Points are saved on this device and browser.">النقاط محفوظة على الجهاز والمتصفح الذي تستخدمه.</span></p>
 </section>
 
-<footer class="footer">Made for Yasser 💜 • منصة جيزان التعليمية</footer>
+<footer class="footer"><span data-ar="Made for Yasser 💜 • منصة جيزان التعليمية" data-en="Made for Yasser 💜 • Jizan Learning Platform">Made for Yasser 💜 • منصة جيزان التعليمية</span></footer>
 </main>
 
 <script>
@@ -169,7 +171,9 @@ const vocab=[
 {word:'Ball',ar:'كرة',emoji:'⚽'}
 ];
 
+let language=localStorage.getItem('gezanLanguage')||'ar';
 let score=Number(localStorage.getItem('gezanScore')||0);
+function setLanguage(lang){language=lang;localStorage.setItem('gezanLanguage',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('arabicBtn').classList.toggle('active',lang==='ar');document.getElementById('englishBtn').classList.toggle('active',lang==='en');document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('level').textContent=language==='ar'?(score>=20?'ممتاز':score>=10?'متقدم':score>=5?'متحمس':'مبتدئ'):(score>=20?'Excellent':score>=10?'Advanced':score>=5?'Motivated':'Beginner');}
 let current=null,answered=false;
 
 function update(){
@@ -275,6 +279,7 @@ b.addEventListener('click',()=>showTab(b.dataset.tab));
 
 buildWords();
 update();
+setLanguage(language);
 </script>
 </body>
 </html>
