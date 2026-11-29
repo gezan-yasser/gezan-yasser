@@ -1,285 +1,38 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#6c5ce7">
-<title>منصة جيزان | Yasser's English</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9fbff"><title>Bright Steps | منصة ياسر التعليمية</title>
 <style>
-:root{--purple:#6c5ce7;--pink:#fd79a8;--blue:#74b9ff;--green:#55efc4;--yellow:#ffeaa7;--ink:#26324b}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(135deg,#dff9ff,#fce4ff,#fff3ce);color:var(--ink)}
-.wrap{max-width:1050px;margin:auto;padding:16px}
-.hero{background:linear-gradient(120deg,#6c5ce7,#0984e3);color:white;padding:25px;border-radius:25px;position:relative;overflow:hidden;box-shadow:0 12px 25px #6254c333}
-.hero h1{font-size:clamp(26px,5vw,40px);margin:4px 0}
-.hero p{margin:6px 0}
-.hero .emoji{font-size:60px;position:absolute;left:20px;bottom:10px;animation:bob 2s infinite}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.language-switch{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}.language-switch button{border:0;border-radius:12px;padding:9px 14px;font-weight:bold;cursor:pointer;background:white;color:var(--ink);box-shadow:0 3px 9px #0001}.language-switch button.active{background:var(--purple);color:white}
-.top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.pill{background:white;border-radius:999px;padding:9px 14px;font-weight:bold;box-shadow:0 3px 9px #0001}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.nav button{border:0;border-radius:15px;background:white;color:var(--ink);font-weight:bold;padding:12px 15px;cursor:pointer;box-shadow:0 3px 9px #0001}
-.nav button.active{background:var(--purple);color:white}
-.panel{background:#ffffffdb;border:1px solid #ffffffa8;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 22px #384e7a12}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card{background:white;border-radius:18px;padding:15px;border:2px solid #f0eaff;box-shadow:0 4px 10px #0001}
-.big{font-size:46px;text-align:center}
-.btn{border:0;border-radius:14px;background:var(--purple);color:white;font-weight:bold;padding:11px 15px;cursor:pointer;margin:4px}
-.btn.alt{background:#0984e3}
-.btn.good{background:#00b894}
-.btn.warn{background:#e17055}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.choices button{padding:15px;border-radius:16px;border:2px solid #dfe6ff;background:white;font-size:18px;font-weight:bold;cursor:pointer}
-.feedback{font-size:20px;font-weight:bold;min-height:30px;margin:10px}
-.progress{height:14px;background:#e8e8f8;border-radius:20px;overflow:hidden}
-.progress>div{height:100%;background:linear-gradient(90deg,#00b894,#74b9ff);width:0;transition:width .4s}
-.word{font-size:30px;font-weight:800;text-align:center;direction:ltr}
-.story{font-size:19px;line-height:1.9}
-.footer{text-align:center;color:#667;margin:25px}
-.tiny{font-size:13px;color:#667}
-.badge{background:#fff0f7;color:#ad3870;border-radius:12px;padding:5px 10px;display:inline-block}
-</style>
-</head>
-<body>
-<main class="wrap">
-<div class="language-switch" aria-label="Language selector"><button id="arabicBtn" class="active" onclick="setLanguage('ar')">العربية</button><button id="englishBtn" onclick="setLanguage('en')">English</button></div>
-
-<header class="hero">
-<div class="emoji">🚀</div>
-<div class="badge" data-ar="تعلم • العب • اكتشف" data-en="Learn • Play • Explore">تعلم • العب • اكتشف</div>
-<h1 data-ar="منصة جيزان التعليمية" data-en="Jizan Learning Platform">منصة جيزان التعليمية</h1>
-<p data-ar="Yasser's English Adventure — Let's learn English!" data-en="Yasser's English Adventure — Let's learn English!">Yasser's English Adventure — Let's learn English!</p>
-<p data-ar="أهلًا يا ياسر! استعد لرحلة ممتعة في اللغة الإنجليزية 🌟" data-en="Welcome, Yasser! Get ready for a fun English adventure 🌟">أهلًا يا ياسر! استعد لرحلة ممتعة في اللغة الإنجليزية 🌟</p>
-</header>
-
-<div class="top">
-<div class="pill">⭐ نقاطك: <span id="score">0</span></div>
-<div class="pill">🏅 المستوى: <span id="level">مبتدئ</span></div>
-<div class="pill"><span data-ar="🎯 هدف اليوم: 5 نقاط" data-en="🎯 Daily Goal: 5 points">🎯 هدف اليوم: 5 نقاط</span></div>
-</div>
-
-<nav class="nav">
-<button class="active" data-tab="home"><span data-ar="🏠 الرئيسية" data-en="🏠 Home">🏠 الرئيسية</span></button>
-<button data-tab="words"><span data-ar="📚 الكلمات" data-en="📚 Words">📚 الكلمات</span></button>
-<button data-tab="quiz"><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge"><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge">🎮 تحدي الكلمات</span></span></button>
-<button data-tab="story"><span data-ar="📖 القصة" data-en="📖 Story">📖 القصة</span></button>
-<button data-tab="parent"><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Area"><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Progress">👨‍👩‍👦 متابعة ولي الأمر</span></span></button>
-</nav>
-
-<section id="home" class="panel">
-<h2><span data-ar="🌈 مرحبًا بك يا بطل!" data-en="🌈 Welcome, champ!">🌈 مرحبًا بك يا بطل!</span></h2>
-<p><span data-ar="تعلم كلمات جديدة، استمع إلى النطق، واجمع النقاط." data-en="Learn new words, listen to pronunciation, and earn points.">تعلم كلمات جديدة، استمع إلى النطق، واجمع النقاط.</span></p>
-
-<div class="grid">
-<div class="card">
-<div class="big">📚</div>
-<h3><span data-ar="تعلم الكلمات" data-en="Learn Words">تعلم الكلمات</span></h3>
-<p><span data-ar="كلمات إنجليزية مع ترجمة ونطق." data-en="English words with translation and pronunciation.">كلمات إنجليزية مع ترجمة ونطق.</span></p>
-<button class="btn" onclick="showTab('words')"><span data-ar="ابدأ" data-en="Start">ابدأ</span></button>
-</div>
-
-<div class="card">
-<div class="big">🎯</div>
-<h3><span data-ar="التحدي" data-en="Challenge">التحدي</span></h3>
-<p><span data-ar="اختر الترجمة الصحيحة واجمع النقاط." data-en="Choose the correct translation and earn points.">اختر الترجمة الصحيحة واجمع النقاط.</span></p>
-<button class="btn alt" onclick="showTab('quiz')"><span data-ar="العب الآن" data-en="Play Now">العب الآن</span></button>
-</div>
-
-<div class="card">
-<div class="big">📖</div>
-<h3><span data-ar="قصة قصيرة" data-en="Short Story">قصة قصيرة</span></h3>
-<p><span data-ar="اقرأ واستمع إلى قصة بسيطة." data-en="Read and listen to a simple story.">اقرأ واستمع إلى قصة بسيطة.</span></p>
-<button class="btn good" onclick="showTab('story')"><span data-ar="اقرأ القصة" data-en="Read Story">اقرأ القصة</span></button>
-</div>
-</div>
-
-<div style="margin-top:18px">
-<h3><span data-ar="تقدمك" data-en="Your Progress">تقدمك</span></h3>
-<div class="progress"><div id="bar"></div></div>
-<p id="progressText">0 من 5 نقاط لهدف اليوم</p>
-</div>
+:root{--ink:#174b58;--teal:#16866d;--mint:#e7f8ee;--sky:#e8f7ff;--gold:#ffd66b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e8f8ff,#f5fff1 55%,#fff8e8);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1120px;margin:auto;padding:18px}.lang{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+button{font:inherit;cursor:pointer}.lang button,.action{border:0;border-radius:14px;padding:10px 16px;font-weight:700;background:white;color:var(--ink);box-shadow:0 4px 14px #174b5812}.lang button.active,.action{background:var(--teal);color:white}
+.hero{overflow:hidden;border-radius:28px;box-shadow:0 15px 35px #246a5520;background:#c8efff}.hero img{display:block;width:100%;height:auto}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pill{background:#fff;border:1px solid #dcefe7;border-radius:30px;padding:10px 16px;font-weight:700}
+h1,h2,h3{color:#176b58}.intro{text-align:center;padding:12px 8px 4px}.intro h1{font-size:clamp(25px,4vw,36px);margin:12px 0 6px}.intro p{margin:0;color:#4d7180;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.card{background:#fff;border:2px solid #e0f1e8;border-radius:24px;padding:24px;text-align:center;box-shadow:0 9px 24px #174b580d;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#9bd9b5}.emoji{font-size:54px}.card h2{margin:8px 0}.card p{color:#5a7580;line-height:1.7}.action{display:inline-block;text-decoration:none;margin-top:8px}
+.panel{background:#fff;border:1px solid #e0efe9;border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 8px 20px #174b580a}.hidden{display:none!important}.progress{height:13px;border-radius:20px;background:#e9f0ed;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#20b77e,#8bdc9d);transition:width .3s}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.word{background:#f5fcf7;border-radius:16px;padding:14px;text-align:center}.word strong{display:block;font-size:22px;direction:ltr}.word button{border:0;background:#dff5e8;border-radius:10px;padding:7px 12px;margin-top:8px}
+.story{font-size:20px;line-height:2;direction:ltr;text-align:left}.footer{text-align:center;color:#6d8a8b;padding:20px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.wrap{padding:12px}.hero{border-radius:20px}}
+</style></head>
+<body><main class="wrap">
+<div class="lang"><button id="ar" class="active" onclick="setLang('ar')">العربية</button><button id="en" onclick="setLang('en')">English</button></div>
+<header class="hero"><img src="assets/bright-steps-hero.svg" alt="طفل سعودي يحمل بالونات خضراء وبيضاء - Bright Steps"></header>
+<div class="intro"><h1 data-ar="مرحبًا يا ياسر! 🌟" data-en="Welcome, Yasser! 🌟">مرحبًا يا ياسر! 🌟</h1><p data-ar="خطوات ممتعة نحو عالم القراءة واللغة الإنجليزية" data-en="Fun steps into the world of literacy and English">خطوات ممتعة نحو عالم القراءة واللغة الإنجليزية</p></div>
+<div class="stats"><div class="pill">⭐ <span data-ar="نقاطي:" data-en="My points:">نقاطي:</span> <b id="score">0</b></div><div class="pill">🏅 <span data-ar="إنجازاتي" data-en="My achievements">إنجازاتي</span></div></div>
+<section class="cards">
+<article class="card"><div class="emoji">📚</div><h2>Curriculum</h2><p data-ar="استكشف وحدات Our Literacy World ودروس القراءة والكلمات." data-en="Explore Our Literacy World units, reading lessons and vocabulary.">استكشف وحدات Our Literacy World ودروس القراءة والكلمات.</p><button class="action" onclick="show('curriculum')" data-ar="افتح المنهج" data-en="Open Curriculum">افتح المنهج</button></article>
+<article class="card"><div class="emoji">📖</div><h2>Stories</h2><p data-ar="اقرأ القصص وتدرّب على الاستماع والنطق." data-en="Read stories and practise listening and pronunciation.">اقرأ القصص وتدرّب على الاستماع والنطق.</p><button class="action" onclick="show('stories')" data-ar="افتح القصص" data-en="Open Stories">افتح القصص</button></article>
 </section>
-
-<section id="words" class="panel hidden">
-<h2><span data-ar="📚 الكلمات الجديدة" data-en="📚 New Words">📚 الكلمات الجديدة</span></h2>
-<p><span data-ar="اضغط زر الصوت لتسمع الكلمة." data-en="Press the sound button to hear the word.">اضغط زر الصوت لتسمع الكلمة.</span></p>
-<div class="grid" id="wordCards"></div>
-</section>
-
-<section id="quiz" class="panel hidden">
-<h2><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge"><span data-ar="🎮 تحدي الكلمات" data-en="🎮 Word Challenge">🎮 تحدي الكلمات</span></span></h2>
-<p><span data-ar="اختر معنى الكلمة الإنجليزية." data-en="Choose the meaning of the English word.">اختر معنى الكلمة الإنجليزية.</span></p>
-<div class="card">
-<div class="word" id="qword">Ready?</div>
-<div style="text-align:center">
-<button class="btn alt" onclick="speak(current.word)">🔊 استمع</button>
-</div>
-<div class="choices" id="choices"></div>
-<div class="feedback" id="feedback"></div>
-<button class="btn" id="next" onclick="nextQuestion()" style="display:none"><span data-ar="السؤال التالي ➜" data-en="Next Question ➜">السؤال التالي ➜</span></button>
-</div>
-</section>
-
-<section id="story" class="panel hidden">
-<h2><span data-ar="📖 قصة: Sam and His Cat" data-en="📖 Story: Sam and His Cat">📖 قصة: Sam and His Cat</span></h2>
-<div class="big">👦🏻 🐱 🏡</div>
-<div class="story" id="storyText" dir="ltr" lang="en">
-Sam has a cat.<br>
-The cat is small.<br>
-Sam likes his cat.<br>
-They play every day!
-</div>
-<p>سام لديه قطة. القطة صغيرة. سام يحب قطته. إنهما يلعبان كل يوم!</p>
-<button class="btn alt" onclick="speak('Sam has a cat. The cat is small. Sam likes his cat. They play every day!')"><span data-ar="🔊 استمع للقصة" data-en="🔊 Listen to the Story">🔊 استمع للقصة</span></button>
-<button class="btn good" onclick="addPoints(1);alert('أحسنت! حصلت على نقطة للقصة ⭐')"><span data-ar="خلصت القراءة +1 ⭐" data-en="Finished Reading +1 ⭐">خلصت القراءة +1 ⭐</span></button>
-</section>
-
-<section id="parent" class="panel hidden">
-<h2><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Area"><span data-ar="👨‍👩‍👦 متابعة ولي الأمر" data-en="👨‍👩‍👦 Parent Progress">👨‍👩‍👦 متابعة ولي الأمر</span></span></h2>
-<p><span data-ar="متابعة بسيطة للتقدم والمحفزات." data-en="A simple view of progress and rewards.">متابعة بسيطة للتقدم والمحفزات.</span></p>
-<div class="grid">
-<div class="card">
-<h3><span data-ar="⭐ النقاط" data-en="⭐ Points">⭐ النقاط</span></h3>
-<div class="big" id="parentScore">0</div>
-</div>
-<div class="card">
-<h3><span data-ar="🎯 هدف اليوم" data-en="🎯 Daily Goal">🎯 هدف اليوم</span></h3>
-<div class="big" id="goalStatus">0 / 5</div>
-</div>
-</div>
-<button class="btn warn" onclick="resetScore()"><span data-ar="إعادة النقاط (ولي الأمر)" data-en="Reset Points (Parent)">إعادة النقاط (ولي الأمر)</span></button>
-<p class="tiny"><span data-ar="النقاط محفوظة على الجهاز والمتصفح الذي تستخدمه." data-en="Points are saved on this device and browser.">النقاط محفوظة على الجهاز والمتصفح الذي تستخدمه.</span></p>
-</section>
-
-<footer class="footer"><span data-ar="Made for Yasser 💜 • منصة جيزان التعليمية" data-en="Made for Yasser 💜 • Jizan Learning Platform">Made for Yasser 💜 • منصة جيزان التعليمية</span></footer>
-</main>
-
+<section id="curriculum" class="panel hidden"><button class="action" onclick="home()" data-ar="الرئيسية" data-en="Home">الرئيسية</button><h2 data-ar="المنهج الدراسي" data-en="Curriculum">المنهج الدراسي</h2><p data-ar="هذه مساحة المنهج. ستُضاف الوحدات والدروس وفق صفحات كتاب Bright Steps المعتمدة، دون اختلاق محتوى غير موجود في الكتاب." data-en="This is the curriculum area. Units and lessons will be added from the approved Bright Steps textbook pages, without inventing textbook content.">هذه مساحة المنهج. ستُضاف الوحدات والدروس وفق صفحات كتاب Bright Steps المعتمدة، دون اختلاق محتوى غير موجود في الكتاب.</p><div class="progress"><div id="bar"></div></div><p id="pct">0%</p></section>
+<section id="stories" class="panel hidden"><button class="action" onclick="home()" data-ar="الرئيسية" data-en="Home">الرئيسية</button><h2 data-ar="القصص" data-en="Stories">القصص</h2><p data-ar="ستُعرض هنا قصص المنهج المعتمدة عند إدراج صفحات الكتاب." data-en="Approved textbook stories will appear here when the textbook pages are added.">ستُعرض هنا قصص المنهج المعتمدة عند إدراج صفحات الكتاب.</p></section>
+<footer class="footer">Bright Steps • Made for Yasser 💚</footer></main>
 <script>
-const vocab=[
-{word:'Apple',ar:'تفاحة',emoji:'🍎'},
-{word:'Book',ar:'كتاب',emoji:'📘'},
-{word:'Cat',ar:'قطة',emoji:'🐱'},
-{word:'Dog',ar:'كلب',emoji:'🐶'},
-{word:'Sun',ar:'شمس',emoji:'☀️'},
-{word:'School',ar:'مدرسة',emoji:'🏫'},
-{word:'Water',ar:'ماء',emoji:'💧'},
-{word:'Friend',ar:'صديق',emoji:'🧑‍🤝‍🧑'},
-{word:'Happy',ar:'سعيد',emoji:'😊'},
-{word:'Ball',ar:'كرة',emoji:'⚽'}
-];
-
-let language=localStorage.getItem('gezanLanguage')||'ar';
-let score=Number(localStorage.getItem('gezanScore')||0);
-function setLanguage(lang){language=lang;localStorage.setItem('gezanLanguage',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('arabicBtn').classList.toggle('active',lang==='ar');document.getElementById('englishBtn').classList.toggle('active',lang==='en');document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('level').textContent=language==='ar'?(score>=20?'ممتاز':score>=10?'متقدم':score>=5?'متحمس':'مبتدئ'):(score>=20?'Excellent':score>=10?'Advanced':score>=5?'Motivated':'Beginner');}
-let current=null,answered=false;
-
-function update(){
-document.getElementById('score').textContent=score;
-document.getElementById('parentScore').textContent=score;
-document.getElementById('goalStatus').textContent=Math.min(score,5)+' / 5';
-document.getElementById('bar').style.width=Math.min(score/5*100,100)+'%';
-document.getElementById('progressText').textContent=Math.min(score,5)+' من 5 نقاط لهدف اليوم';
-
-document.getElementById('level').textContent=
-score>=20?'ممتاز':
-score>=10?'متقدم':
-score>=5?'متحمس':'مبتدئ';
-
-localStorage.setItem('gezanScore',score);
-}
-
-function addPoints(n){
-score+=n;
-update();
-}
-
-function speak(text){
-if(!('speechSynthesis' in window)){
-alert('ميزة الصوت غير متاحة في هذا المتصفح');
-return;
-}
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text);
-u.lang='en-US';
-u.rate=.85;
-speechSynthesis.speak(u);
-}
-
-function buildWords(){
-document.getElementById('wordCards').innerHTML=
-vocab.map(v=>`
-<div class="card">
-<div class="big">${v.emoji}</div>
-<div class="word">${v.word}</div>
-<h3 style="text-align:center">${v.ar}</h3>
-<div style="text-align:center">
-<button class="btn alt" onclick="speak('${v.word}')">🔊 نطق</button>
-</div>
-</div>`).join('');
-}
-
-function nextQuestion(){
-answered=false;
-document.getElementById('feedback').textContent='';
-document.getElementById('next').style.display='none';
-
-current=vocab[Math.floor(Math.random()*vocab.length)];
-document.getElementById('qword').textContent=current.word;
-
-let opts=[
-current,
-...vocab.filter(x=>x!==current)
-.sort(()=>Math.random()-.5).slice(0,3)
-].sort(()=>Math.random()-.5);
-
-document.getElementById('choices').innerHTML=
-opts.map(x=>`<button onclick="answer('${x.ar}',this)">${x.emoji} ${x.ar}</button>`).join('');
-}
-
-function answer(ar,btn){
-if(answered)return;
-answered=true;
-
-if(ar===current.ar){
-document.getElementById('feedback').textContent='🎉 إجابة صحيحة! +1 نقطة';
-document.getElementById('feedback').style.color='#00a878';
-addPoints(1);
-}else{
-document.getElementById('feedback').textContent='🙂 حاول مرة أخرى في السؤال القادم. الإجابة: '+current.ar;
-document.getElementById('feedback').style.color='#d35400';
-}
-
-document.getElementById('next').style.display='inline-block';
-}
-
-function resetScore(){
-if(confirm('هل تريد إعادة النقاط إلى صفر؟')){
-score=0;
-update();
-}
-}
-
-function showTab(id){
-document.querySelectorAll('section.panel').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-
-document.querySelectorAll('.nav button').forEach(b=>{
-b.classList.toggle('active',b.dataset.tab===id);
-});
-
-if(id==='quiz')nextQuestion();
-}
-
-document.querySelectorAll('.nav button').forEach(b=>{
-b.addEventListener('click',()=>showTab(b.dataset.tab));
-});
-
-buildWords();
-update();
-setLanguage(language);
-</script>
-</body>
-</html>
+let lang=localStorage.getItem('brightStepsLang')||'ar';let score=Number(localStorage.getItem('brightStepsScore')||0);
+function setLang(v){lang=v;localStorage.setItem('brightStepsLang',v);document.documentElement.lang=v;document.documentElement.dir=v==='ar'?'rtl':'ltr';document.getElementById('ar').classList.toggle('active',v==='ar');document.getElementById('en').classList.toggle('active',v==='en');document.querySelectorAll('[data-ar][data-en]').forEach(e=>e.textContent=e.dataset[v]);}
+function show(id){document.getElementById('curriculum').classList.toggle('hidden',id!=='curriculum');document.getElementById('stories').classList.toggle('hidden',id!=='stories');document.querySelector('.cards').classList.add('hidden');}
+function home(){document.querySelector('.cards').classList.remove('hidden');document.getElementById('curriculum').classList.add('hidden');document.getElementById('stories').classList.add('hidden');}
+document.getElementById('score').textContent=score;setLang(lang);
+</script></body></html>
