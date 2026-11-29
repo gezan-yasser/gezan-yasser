@@ -1,0 +1,280 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6c5ce7">
+<title>منصة جيزان | Yasser's English</title>
+<style>
+:root{--purple:#6c5ce7;--pink:#fd79a8;--blue:#74b9ff;--green:#55efc4;--yellow:#ffeaa7;--ink:#26324b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(135deg,#dff9ff,#fce4ff,#fff3ce);color:var(--ink)}
+.wrap{max-width:1050px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#6c5ce7,#0984e3);color:white;padding:25px;border-radius:25px;position:relative;overflow:hidden;box-shadow:0 12px 25px #6254c333}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:4px 0}
+.hero p{margin:6px 0}
+.hero .emoji{font-size:60px;position:absolute;left:20px;bottom:10px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pill{background:white;border-radius:999px;padding:9px 14px;font-weight:bold;box-shadow:0 3px 9px #0001}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.nav button{border:0;border-radius:15px;background:white;color:var(--ink);font-weight:bold;padding:12px 15px;cursor:pointer;box-shadow:0 3px 9px #0001}
+.nav button.active{background:var(--purple);color:white}
+.panel{background:#ffffffdb;border:1px solid #ffffffa8;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 22px #384e7a12}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:white;border-radius:18px;padding:15px;border:2px solid #f0eaff;box-shadow:0 4px 10px #0001}
+.big{font-size:46px;text-align:center}
+.btn{border:0;border-radius:14px;background:var(--purple);color:white;font-weight:bold;padding:11px 15px;cursor:pointer;margin:4px}
+.btn.alt{background:#0984e3}
+.btn.good{background:#00b894}
+.btn.warn{background:#e17055}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices button{padding:15px;border-radius:16px;border:2px solid #dfe6ff;background:white;font-size:18px;font-weight:bold;cursor:pointer}
+.feedback{font-size:20px;font-weight:bold;min-height:30px;margin:10px}
+.progress{height:14px;background:#e8e8f8;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,#00b894,#74b9ff);width:0;transition:width .4s}
+.word{font-size:30px;font-weight:800;text-align:center;direction:ltr}
+.story{font-size:19px;line-height:1.9}
+.footer{text-align:center;color:#667;margin:25px}
+.tiny{font-size:13px;color:#667}
+.badge{background:#fff0f7;color:#ad3870;border-radius:12px;padding:5px 10px;display:inline-block}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+<div class="emoji">🚀</div>
+<div class="badge">تعلم • العب • اكتشف</div>
+<h1>منصة جيزان التعليمية</h1>
+<p>Yasser's English Adventure — Let's learn English!</p>
+<p>أهلًا يا ياسر! استعد لرحلة ممتعة في اللغة الإنجليزية 🌟</p>
+</header>
+
+<div class="top">
+<div class="pill">⭐ نقاطك: <span id="score">0</span></div>
+<div class="pill">🏅 المستوى: <span id="level">مبتدئ</span></div>
+<div class="pill">🎯 هدف اليوم: 5 نقاط</div>
+</div>
+
+<nav class="nav">
+<button class="active" data-tab="home">🏠 الرئيسية</button>
+<button data-tab="words">📚 الكلمات</button>
+<button data-tab="quiz">🎮 تحدي الكلمات</button>
+<button data-tab="story">📖 القصة</button>
+<button data-tab="parent">👨‍👩‍👦 متابعة ولي الأمر</button>
+</nav>
+
+<section id="home" class="panel">
+<h2>🌈 مرحبًا بك يا بطل!</h2>
+<p>تعلم كلمات جديدة، استمع إلى النطق، واجمع النقاط.</p>
+
+<div class="grid">
+<div class="card">
+<div class="big">📚</div>
+<h3>تعلم الكلمات</h3>
+<p>كلمات إنجليزية مع ترجمة ونطق.</p>
+<button class="btn" onclick="showTab('words')">ابدأ</button>
+</div>
+
+<div class="card">
+<div class="big">🎯</div>
+<h3>التحدي</h3>
+<p>اختر الترجمة الصحيحة واجمع النقاط.</p>
+<button class="btn alt" onclick="showTab('quiz')">العب الآن</button>
+</div>
+
+<div class="card">
+<div class="big">📖</div>
+<h3>قصة قصيرة</h3>
+<p>اقرأ واستمع إلى قصة بسيطة.</p>
+<button class="btn good" onclick="showTab('story')">اقرأ القصة</button>
+</div>
+</div>
+
+<div style="margin-top:18px">
+<h3>تقدمك</h3>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">0 من 5 نقاط لهدف اليوم</p>
+</div>
+</section>
+
+<section id="words" class="panel hidden">
+<h2>📚 الكلمات الجديدة</h2>
+<p>اضغط زر الصوت لتسمع الكلمة.</p>
+<div class="grid" id="wordCards"></div>
+</section>
+
+<section id="quiz" class="panel hidden">
+<h2>🎮 تحدي الكلمات</h2>
+<p>اختر معنى الكلمة الإنجليزية.</p>
+<div class="card">
+<div class="word" id="qword">Ready?</div>
+<div style="text-align:center">
+<button class="btn alt" onclick="speak(current.word)">🔊 استمع</button>
+</div>
+<div class="choices" id="choices"></div>
+<div class="feedback" id="feedback"></div>
+<button class="btn" id="next" onclick="nextQuestion()" style="display:none">السؤال التالي ➜</button>
+</div>
+</section>
+
+<section id="story" class="panel hidden">
+<h2>📖 قصة: Sam and His Cat</h2>
+<div class="big">👦🏻 🐱 🏡</div>
+<div class="story" id="storyText" dir="ltr" lang="en">
+Sam has a cat.<br>
+The cat is small.<br>
+Sam likes his cat.<br>
+They play every day!
+</div>
+<p>سام لديه قطة. القطة صغيرة. سام يحب قطته. إنهما يلعبان كل يوم!</p>
+<button class="btn alt" onclick="speak('Sam has a cat. The cat is small. Sam likes his cat. They play every day!')">🔊 استمع للقصة</button>
+<button class="btn good" onclick="addPoints(1);alert('أحسنت! حصلت على نقطة للقصة ⭐')">خلصت القراءة +1 ⭐</button>
+</section>
+
+<section id="parent" class="panel hidden">
+<h2>👨‍👩‍👦 متابعة ولي الأمر</h2>
+<p>متابعة بسيطة للتقدم والمحفزات.</p>
+<div class="grid">
+<div class="card">
+<h3>⭐ النقاط</h3>
+<div class="big" id="parentScore">0</div>
+</div>
+<div class="card">
+<h3>🎯 هدف اليوم</h3>
+<div class="big" id="goalStatus">0 / 5</div>
+</div>
+</div>
+<button class="btn warn" onclick="resetScore()">إعادة النقاط (ولي الأمر)</button>
+<p class="tiny">النقاط محفوظة على الجهاز والمتصفح الذي تستخدمه.</p>
+</section>
+
+<footer class="footer">Made for Yasser 💜 • منصة جيزان التعليمية</footer>
+</main>
+
+<script>
+const vocab=[
+{word:'Apple',ar:'تفاحة',emoji:'🍎'},
+{word:'Book',ar:'كتاب',emoji:'📘'},
+{word:'Cat',ar:'قطة',emoji:'🐱'},
+{word:'Dog',ar:'كلب',emoji:'🐶'},
+{word:'Sun',ar:'شمس',emoji:'☀️'},
+{word:'School',ar:'مدرسة',emoji:'🏫'},
+{word:'Water',ar:'ماء',emoji:'💧'},
+{word:'Friend',ar:'صديق',emoji:'🧑‍🤝‍🧑'},
+{word:'Happy',ar:'سعيد',emoji:'😊'},
+{word:'Ball',ar:'كرة',emoji:'⚽'}
+];
+
+let score=Number(localStorage.getItem('gezanScore')||0);
+let current=null,answered=false;
+
+function update(){
+document.getElementById('score').textContent=score;
+document.getElementById('parentScore').textContent=score;
+document.getElementById('goalStatus').textContent=Math.min(score,5)+' / 5';
+document.getElementById('bar').style.width=Math.min(score/5*100,100)+'%';
+document.getElementById('progressText').textContent=Math.min(score,5)+' من 5 نقاط لهدف اليوم';
+
+document.getElementById('level').textContent=
+score>=20?'ممتاز':
+score>=10?'متقدم':
+score>=5?'متحمس':'مبتدئ';
+
+localStorage.setItem('gezanScore',score);
+}
+
+function addPoints(n){
+score+=n;
+update();
+}
+
+function speak(text){
+if(!('speechSynthesis' in window)){
+alert('ميزة الصوت غير متاحة في هذا المتصفح');
+return;
+}
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text);
+u.lang='en-US';
+u.rate=.85;
+speechSynthesis.speak(u);
+}
+
+function buildWords(){
+document.getElementById('wordCards').innerHTML=
+vocab.map(v=>`
+<div class="card">
+<div class="big">${v.emoji}</div>
+<div class="word">${v.word}</div>
+<h3 style="text-align:center">${v.ar}</h3>
+<div style="text-align:center">
+<button class="btn alt" onclick="speak('${v.word}')">🔊 نطق</button>
+</div>
+</div>`).join('');
+}
+
+function nextQuestion(){
+answered=false;
+document.getElementById('feedback').textContent='';
+document.getElementById('next').style.display='none';
+
+current=vocab[Math.floor(Math.random()*vocab.length)];
+document.getElementById('qword').textContent=current.word;
+
+let opts=[
+current,
+...vocab.filter(x=>x!==current)
+.sort(()=>Math.random()-.5).slice(0,3)
+].sort(()=>Math.random()-.5);
+
+document.getElementById('choices').innerHTML=
+opts.map(x=>`<button onclick="answer('${x.ar}',this)">${x.emoji} ${x.ar}</button>`).join('');
+}
+
+function answer(ar,btn){
+if(answered)return;
+answered=true;
+
+if(ar===current.ar){
+document.getElementById('feedback').textContent='🎉 إجابة صحيحة! +1 نقطة';
+document.getElementById('feedback').style.color='#00a878';
+addPoints(1);
+}else{
+document.getElementById('feedback').textContent='🙂 حاول مرة أخرى في السؤال القادم. الإجابة: '+current.ar;
+document.getElementById('feedback').style.color='#d35400';
+}
+
+document.getElementById('next').style.display='inline-block';
+}
+
+function resetScore(){
+if(confirm('هل تريد إعادة النقاط إلى صفر؟')){
+score=0;
+update();
+}
+}
+
+function showTab(id){
+document.querySelectorAll('section.panel').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+
+document.querySelectorAll('.nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.tab===id);
+});
+
+if(id==='quiz')nextQuestion();
+}
+
+document.querySelectorAll('.nav button').forEach(b=>{
+b.addEventListener('click',()=>showTab(b.dataset.tab));
+});
+
+buildWords();
+update();
+</script>
+</body>
+</html>
