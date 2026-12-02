@@ -1,21 +1,36 @@
 # Bright Steps — منصة ياسر التعليمية
 
-Static GitHub Pages application.
+A responsive, bilingual (Arabic/English) Grade 2 learning platform published with GitHub Pages.
 
-## Current features
-- Arabic / English interface with RTL/LTR switching.
-- Approved visual hero artwork at `assets/bright-steps-hero.svg`.
-- Curriculum, stories, parent progress and settings sections.
-- Local progress storage and JSON backup/reset.
-- PWA manifest and service worker for offline app-shell caching.
+## App structure
+- `index.html`: page structure and navigation.
+- `styles.css`: visual design system and responsive layouts.
+- `app.js`: language switching, story reader, quizzes, progress, analytics and parent tools.
+- `content.js`: editable catalogue for stories, practice activities and curriculum unit slots.
+- `sw.js`: app-shell offline cache.
+- `manifest.webmanifest`: installable PWA metadata.
 
-## Important curriculum status
-The app shell is ready, but the textbook content is intentionally not fabricated. To populate every unit, lesson, story, vocabulary item and question accurately, use the actual `OUR LITERACY WORLD`, `G2 SE`, `KSA EDITION` book source supplied by the owner.
+## Current capabilities
+- Child-friendly Bright Steps visual identity and illustrated hero.
+- Arabic / English toggle with RTL/LTR layout.
+- Curriculum roadmap placeholders for OUR LITERACY WORLD G2 SE.
+- Original English reading stories with browser speech synthesis (US English voice when available).
+- General practice quizzes, instant feedback and star rewards.
+- Local progress dashboard, parent summary and JSON backup.
+- JSON content import for temporary preview; persistent additions should be added to `content.js`.
+- Offline app-shell caching through the service worker.
 
-## Data and security limitations
-- Progress is stored in the current browser's localStorage; it is not an account, secure authentication, or cross-device synchronization.
-- The parent report is a local view, not a protected parent login.
-- Offline mode caches the app shell and hero asset; it does not make unprovided textbook media available offline.
+## Textbook accuracy
+The curriculum slots are intentionally placeholders. Do not invent or attribute lesson text, vocabulary, stories or questions to the textbook. Populate them only from the supplied OUR LITERACY WORLD, G2 SE, KSA Edition source.
 
-## Deploy
-GitHub Pages deploys from the configured branch after commits to `main`.
+## Data and privacy
+Progress is stored in this browser's localStorage. It is not a secure parent account and does not sync across devices. The browser's available speech voice determines narration quality. Imported JSON content is session-only unless also committed to `content.js`.
+
+## Daily content workflow
+1. Add new entries to `stories`, `practice`, or `curriculum` in `content.js`.
+2. Keep story and practice text in English; use the separate Arabic title field where needed.
+3. For textbook lessons, use exact content from the supplied source.
+4. Commit the changes to `main`; GitHub Pages will rebuild from the repository's configured source.
+
+## Deployment
+GitHub Pages is configured to publish the repository's selected branch after commits. Allow the Pages workflow to finish before checking the live site.
