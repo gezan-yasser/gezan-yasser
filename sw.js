@@ -1,4 +1,4 @@
-const CACHE_NAME="bright-steps-v4";
+const CACHE_NAME="bright-steps-v5";
 const APP_SHELL=["./","./index.html","./styles.css","./content.js","./app.js","./manifest.webmanifest"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
