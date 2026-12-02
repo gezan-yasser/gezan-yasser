@@ -1,0 +1,12 @@
+{
+  "name": "Bright Steps - Yasser's Learning Platform",
+  "short_name": "Bright Steps",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8f8ff",
+  "theme_color": "#16866d",
+  "description": "منصة ياسر التعليمية للقراءة واللغة الإنجليزية"
+}
