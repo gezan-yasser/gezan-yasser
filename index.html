@@ -30,11 +30,11 @@ button{font:inherit;cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;p
 const $=id=>document.getElementById(id);
 let lang=localStorage.getItem('brightStepsLang')||'ar';
 let progress=loadProgress();
-function loadProgress(){try{return JSON.parse(localStorage.getItem('brightStepsProgress')||'{"completed":[],"points":0}')}catch(e){return {completed:[],points:0}}}
+function loadProgress(){try{const saved=localStorage.getItem('brightStepsProgress');if(saved)return JSON.parse(saved);const legacy=Number(localStorage.getItem('brightStepsScore')||localStorage.getItem('gezanScore')||0);return {completed:[],points:Number.isFinite(legacy)?legacy:0}}catch(e){return {completed:[],points:0}}}
 function save(){localStorage.setItem('brightStepsProgress',JSON.stringify(progress));renderStats()}
 function setLang(v){lang=v;localStorage.setItem('brightStepsLang',v);document.documentElement.lang=v;document.documentElement.dir=v==='ar'?'rtl':'ltr';$('ar').classList.toggle('active',v==='ar');$('en').classList.toggle('active',v==='en');document.querySelectorAll('[data-ar][data-en]').forEach(e=>e.textContent=e.dataset[v]);}
 function show(id){['home','curriculum','stories','parent','settings'].forEach(k=>$(k).classList.toggle('hidden',k!==id));renderStats();window.scrollTo({top:0,behavior:'smooth'});}
-function renderStats(){const n=progress.completed.length,p=0;$('score').textContent=progress.points;$('completed').textContent=n;$('percent').textContent=p+'%';$('currProgress').textContent=p+'%';$('currBar').style.width=p+'%';$('parentScore').textContent=progress.points;$('parentDone').textContent=n;$('parentPct').textContent=p+'%';}
+function renderStats(){const n=progress.completed.length;const pending=lang==='ar'?'بانتظار إدخال المنهج':'Awaiting textbook content';$('score').textContent=progress.points;$('completed').textContent=n;$('percent').textContent=pending;$('currProgress').textContent=pending;$('currBar').style.width='0%';$('parentScore').textContent=progress.points;$('parentDone').textContent=n;$('parentPct').textContent=pending;}
 function exportProgress(){const blob=new Blob([JSON.stringify(progress,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bright-steps-progress.json';a.click();URL.revokeObjectURL(a.href)}
 function resetProgress(){if(confirm(lang==='ar'?'هل تريد حذف التقدم المحفوظ على هذا الجهاز؟':'Reset saved progress on this device?')){progress={completed:[],points:0};save();}}
 function network(){ $('netStatus').textContent=navigator.onLine?(lang==='ar'?'متصل بالإنترنت':'Online'):(lang==='ar'?'وضع دون إنترنت':'Offline mode');}
